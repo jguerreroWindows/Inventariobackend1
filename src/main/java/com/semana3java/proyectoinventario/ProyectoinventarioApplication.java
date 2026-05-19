@@ -8,6 +8,7 @@ public class ProyectoinventarioApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(ProyectoinventarioApplication.class, args);
+        System.out.println("Termino...!");
     }
 
 }
