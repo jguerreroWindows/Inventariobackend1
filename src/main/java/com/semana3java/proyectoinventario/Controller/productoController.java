@@ -9,7 +9,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.RequestParam;
-import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -26,6 +25,25 @@ public class productoController {
                 productoService.listaProductosPaginado(pageable);
         return ResponseEntity.ok(productos);
     }
+
+    @GetMapping("/buscarproducto/{codigoProducto}")
+    public ResponseEntity<?> buscarProducto(@PathVariable int codigoProducto) {
+        Optional<productoEntity> producto =
+                productoService.buscaproducto(codigoProducto);
+        if (producto.isPresent()) {
+            return ResponseEntity.ok(producto.get());
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @GetMapping("/buscarpornombre")
+    public ResponseEntity<Page<productoEntity>> buscarProductoPorNombre(@RequestParam String nombre, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size){
+        Pageable pageable = PageRequest.of(page, size);
+        Page<productoEntity> productos = productoService.buscarProductoPorNombre(nombre, pageable);
+        return ResponseEntity.ok(productos);
+    }
+
+
     @PostMapping("/registraproducto")
     public ResponseEntity<String> registraProducto(@RequestBody productoEntity producto) {
         productoEntity nuevoProducto = productoService.insertarActualizarProducto(producto);

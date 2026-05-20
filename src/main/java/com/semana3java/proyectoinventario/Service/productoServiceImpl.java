@@ -40,4 +40,9 @@ public class productoServiceImpl implements productoService{
     public Page<productoEntity> listaProductosPaginado(Pageable pageable) {
         return productoRepository.findAll(pageable);
     }
+
+    @Override
+    public Page<productoEntity> buscarProductoPorNombre(String nombreProducto, Pageable pageable) {
+        return productoRepository.findByNombreProductoContainingIgnoreCase(nombreProducto, pageable);
+    }
 }

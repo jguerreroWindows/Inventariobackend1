@@ -19,4 +19,6 @@ public interface productoService {
 
     Page<productoEntity> listaProductosPaginado(Pageable pageable);
 
+    Page<productoEntity> buscarProductoPorNombre(String nombreProducto, Pageable pageable);
+
 }
